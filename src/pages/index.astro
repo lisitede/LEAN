@@ -1,0 +1,882 @@
+---
+import { Image } from 'astro:assets'
+import Layout from '../layouts/Layout.astro';
+import LogoImg from '@/assets/svg/site_logo.svg' 
+import MainBgImg from '@/assets/images/home_main_bg.png'
+import RegulatoryIcon from '@/assets/svg/regulatory.svg'
+import DigitalIcon from '@/assets/svg/digital.svg'
+import RiskIcon from '@/assets/svg/risk_trend.svg'
+import MemberIcon from '@/assets/svg/member.svg'
+import AboutImage from '@/assets/images/use_app.jpg'
+
+const navItems = [
+	['Home', '#home'],
+	['Features', '#features'],
+	['About', '#about'],
+	['Values', '#values'],
+	['Contact', '#contact'],
+];
+
+const features = [
+	{
+		title: 'Purpose, People, Process',
+		text: 'A practical way of thinking rooted in purpose, people, and process — creating more value with fewer resources.',
+		icon: RegulatoryIcon,
+	},
+	{
+		title: 'Continuous Improvement',
+		text: 'We practice PDCA every day, solving problems at the source instead of jumping to quick countermeasures.',
+		icon: DigitalIcon,
+	},
+	{
+		title: 'Problem Solving',
+		text: 'A3 thinking and disciplined problem-solving that builds capability, not just fixes symptoms.',
+		icon: RiskIcon,
+	},
+	{
+		title: 'Respect for People',
+		text: 'We develop people through real work and hands-on coaching, because lean capability is built by doing.',
+		icon: MemberIcon,
+	},
+];
+
+const values = [
+	{
+		title: 'Trust & Integrity',
+		text: 'Earning trust through transparency, honesty, and respect in every engagement.',
+		icon: 'lock',
+	},
+	{
+		title: 'Coaching & Development',
+		text: 'Growing people and teams through hands-on coaching at the gemba, where value is created.',
+		icon: 'headphones',
+	},
+	{
+		title: 'Operational Excellence',
+		text: 'Pursuing excellence in every process through standardized work and daily management.',
+		icon: 'building',
+	},
+	{
+		title: 'Sustainable Improvement',
+		text: 'Building long-term capability so improvement continues long after our engagement ends.',
+		icon: 'trend',
+	},
+];
+
+const privacyItems = [
+	'1. Why Do We Collect Your Information?',
+	'2. What Information Do We Collect?',
+	'3. How Do We Use Your Information?',
+	'4. Will Your Information Be Shared With Anyone?',
+	'5. Will Your Information Be Sold To Anyone?',
+	'6. How Long Do We Keep Your Information?',
+	'7. How Do We Keep Your Information Safe?',
+	'8. Do We Collect Information From Minors?',
+	'9. What Are Your Privacy Rights?',
+	'10. Do We Make Updates To This Notice?',
+	'11. How Can You Contact Us?',
+	'12. Your Acknowledgment and Consent',
+];
+
+const agreementItems = [
+	'A. Notice to Registration',
+	'B. Limitation of Use',
+	'C. Guarantees and Obligations of User',
+	'D. Services and Fees',
+	'E. Third-Party Services and Websites',
+	'F. Linkage to Bank Cards',
+	'G. Disclaimer',
+	'H. Monitoring of Content',
+	'I. Privacy',
+	'J. Intellectual Property',
+	'K. Default',
+	'L. Communication and Delivery',
+	'M. Termination',
+	'N. Applicable Laws and Jurisdiction',
+];
+
+const Icon = ({ name, size = 32, class: className = '' }) => {
+	const paths = {
+		lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+		headphones:
+			'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Z"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5Z"/><path d="M3 14a9 9 0 0 1 18 0"/>',
+		building:
+			'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M16 14h.01"/>',
+		trend: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+		alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+		chevron: '<path d="m6 9 6 6 6-6"/>',
+	};
+
+	return `<svg class="${className}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
+};
+---
+
+<Layout title="LEAN官网">
+	<div class="site-shell">
+		<header class="site-header">
+			<div class="container header-inner">
+				<a class="brand" href="#home" aria-label="LEAN home">
+					<Image src={LogoImg} alt="LEAN logo" width={32} height={32} />
+					<span class="brand-copy">
+						<span class="brand-name">LEAN</span>
+						<span class="brand-sub">Super Intelligence</span>
+					</span>
+				</a>
+				<nav class="nav-links" aria-label="Primary navigation">
+					{navItems.map(([label, href]) => <a href={href}>{label}</a>)}
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<section id="home" class="hero">
+				<Image src={MainBgImg} alt="City skyline" loading="eager" />
+				<div class="hero-overlay"></div>
+				<div class="container hero-content">
+					<div class="hero-copy">
+						<h1>Better Thinking. Better Processes. Better Results.</h1>
+						<p>
+							LEAN Super Intelligence helps organizations advance lean thinking and
+							practice — a practical, proven way to create more value with fewer
+							resources by improving purpose, people, and process.
+						</p>
+						<div class="hero-actions">
+							<a
+								class="button primary"
+								href="#"
+								data-download-button
+							>Download the LEAN App</a>
+							<a class="button secondary" href="#contact">Contact Us</a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="features" class="section muted">
+				<div class="container">
+					<div class="section-heading">
+						<h2>Why Choose LEAN</h2>
+						<p>We combine lean thinking with practical coaching to help teams solve problems, improve processes, and build lasting capability.</p>
+					</div>
+					<div class="feature-grid">
+						{
+							features.map((feature) => (
+								<article class="info-card">
+									<div class="card-icon">
+										<Image src={feature.icon} width={32} height={32} alt={feature.title} />
+									</div>
+									<h3>{feature.title}</h3>
+									<p>{feature.text}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
+			<section id="about" class="section">
+				<div class="container about-grid">
+					<div class="about-copy">
+						<h2>About LEAN</h2>
+						<div class="text-stack">
+							<p>LEAN Super Intelligence is a management education and consulting company dedicated to advancing lean thinking and practice.</p>
+							<p>We help organizations create more value with fewer resources by focusing on purpose, process, and people — building problem-solving capability through real work, not just classroom theory.</p>
+							<p>From daily management and A3 problem-solving to enterprise-wide lean transformation, our coaches work side by side with your team at the gemba, where value is actually created.</p>
+							<p>We are committed to developing people, improving processes, and sharing lean knowledge openly, so every organization we work with can sustain continuous improvement long after our engagement ends.</p>
+						</div>
+					</div>
+					<Image class="about-image" src={AboutImage} alt="Lean thinking in practice" loading="lazy" />
+				</div>
+			</section>
+
+			<section id="values" class="section values-section">
+				<div class="container">
+					<div class="section-heading">
+						<h2>Our Core Values</h2>
+						<p>These principles guide every problem we solve and every team we develop.</p>
+					</div>
+					<div class="feature-grid">
+						{
+							values.map((value) => (
+								<article class="value-card">
+									<div class="value-icon">
+										<Fragment set:html={Icon({ name: value.icon })} />
+									</div>
+									<h3>{value.title}</h3>
+									<p>{value.text}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
+			<section id="privacy" class="section muted legal-section">
+				<div class="container narrow">
+					<div class="section-heading">
+						<h2>Privacy Policy</h2>
+						<p>Last Updated: June 7, 2026</p>
+					</div>
+					<div class="legal-card">
+						<p class="legal-intro">
+							This Privacy Policy applies to LEAN Super Intelligence's ("LEAN", "we", "our" or "us") data processing activities. It represents our commitment to treat information with utmost care, transparency and confidentiality in compliance with relevant and applicable data privacy laws and regulations.
+						</p>
+						<div class="accordion-list">
+							{
+								privacyItems.map((item) => (
+									<details class="accordion-item">
+										<summary>
+											<span>{item}</span>
+											<Fragment set:html={Icon({ name: 'chevron', size: 20, class: 'chevron' })} />
+										</summary>
+										<div class="accordion-answer">Details are available upon request from LEAN Super Intelligence.</div>
+									</details>
+								))
+							}
+						</div>
+						<div class="legal-footer">
+							<p><strong>Governing Law:</strong> This Policy is governed by and construed in accordance with the laws of the jurisdictions in which we operate.</p>
+							<p>For privacy-related inquiries: lean@lisite.de</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="terms" class="section legal-section">
+				<div class="container narrow">
+					<div class="section-heading">
+						<h2>Service Agreement</h2>
+						<p>LEAN Platform Terms and Conditions</p>
+					</div>
+					<div class="legal-card">
+						<div class="notice">
+							<Fragment set:html={Icon({ name: 'alert', size: 20 })} />
+							<div>
+								<p class="notice-title">Important Notice</p>
+								<p>By registering in, accessing and/or using the LEAN Platform, you accept that you are bound by the following terms and undertake that you have read, understood and accepted all terms under this Agreement.</p>
+							</div>
+						</div>
+						<div class="accordion-list">
+							{
+								agreementItems.map((item) => (
+									<details class="accordion-item">
+										<summary>
+											<span>{item}</span>
+											<Fragment set:html={Icon({ name: 'chevron', size: 20, class: 'chevron' })} />
+										</summary>
+										<div class="accordion-answer">Details are available upon request from LEAN Super Intelligence.</div>
+									</details>
+								))
+							}
+						</div>
+						<div class="legal-footer">
+							<p><strong>Effectivity:</strong> This Agreement becomes effective upon your consent by registration and shall remain in effect unless terminated.</p>
+							<p>For questions: lean@lisite.de</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer id="contact" class="footer">
+			<div class="container">
+				<div class="footer-grid">
+					<div class="footer-brand">
+						<a class="brand" href="#home" aria-label="LEAN home">
+							<Image src={LogoImg} alt="LEAN logo" width={32} height={32} />
+							<span class="brand-copy">
+								<span class="brand-name">LEAN</span>
+								<span class="brand-sub">Super Intelligence</span>
+							</span>
+						</a>
+						<p>LEAN is a product of LEAN Super Intelligence, dedicated to advancing lean thinking and practice — helping organizations create more value with fewer resources.</p>
+					</div>
+					<div class="footer-col">
+						<h3>Quick Links</h3>
+						<a href="#home">Home</a>
+						<a href="#features">Features</a>
+						<a href="#about">About Us</a>
+						<a href="#values">Our Values</a>
+					</div>
+					<div class="footer-col">
+						<h3>Privacy Policy</h3>
+						<a href="#privacy">Privacy Policy</a>
+						<a href="#terms">Terms of Service</a>
+					</div>
+					<div class="footer-col">
+						<h3>Contact Information</h3>
+						<a href="mailto:lean@lisite.de">lean@lisite.de</a>
+					</div>
+				</div>
+				<div class="footer-bottom">
+						<p>&copy; 2026 LEAN Super Intelligence. All rights reserved.</p>
+						<p>Advancing lean thinking and practice.</p>
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<dialog class="install-dialog" aria-labelledby="install-dialog-title" data-install-dialog>
+		<div class="install-dialog-content">
+			<h2 id="install-dialog-title">App Coming Soon</h2>
+			<p>The LEAN App is currently under development and will be available for download soon.</p>
+			<p>Once released, you will be able to download the official app directly from this page.</p>
+			<p>Thank you for your interest in LEAN — we look forward to helping you put lean thinking into practice.</p>
+			<button class="button primary install-dialog-close" type="button" data-close-install-dialog>Close</button>
+		</div>
+	</dialog>
+
+	<script>
+		const downloadButton = document.querySelector('[data-download-button]');
+		const installDialog = document.querySelector<HTMLDialogElement>('[data-install-dialog]');
+		const closeInstallDialog = document.querySelector('[data-close-install-dialog]');
+
+		downloadButton?.addEventListener('click', () => installDialog?.showModal());
+		closeInstallDialog?.addEventListener('click', () => installDialog?.close());
+		installDialog?.addEventListener('click', (event) => {
+			if (event.target === installDialog) installDialog.close();
+		});
+	</script>
+</Layout>
+
+<style>
+	:global(:root) {
+		--background: #fff;
+		--foreground: #030213;
+		--muted: #ececf0;
+		--muted-foreground: #717182;
+		--primary: #030213;
+		--primary-foreground: #fff;
+		--border: rgba(0, 0, 0, 0.1);
+		--card: #fff;
+		--radius: 10px;
+	}
+
+	.site-shell {
+		min-height: 100vh;
+		background: var(--background);
+		color: var(--foreground);
+	}
+
+	.container {
+		width: min(100% - 32px, 1280px);
+		margin: 0 auto;
+	}
+
+	.narrow {
+		max-width: 1024px;
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		width: 100%;
+		height: 65px;
+		border-bottom: 1px solid var(--border);
+		background: rgba(255, 255, 255, 0.6);
+		backdrop-filter: blur(8px);
+	}
+
+	.header-inner {
+		height: 64px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--foreground);
+	}
+
+	.brand-copy {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.5;
+	}
+
+	.brand-name {
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.brand-sub {
+		font-size: 12px;
+		color: var(--muted-foreground);
+	}
+
+	.nav-links {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+	}
+
+	.nav-links a {
+		font-size: 16px;
+		line-height: 24px;
+		transition: color 0.2s ease;
+	}
+
+	.nav-links a:hover {
+		color: #4c4c5b;
+	}
+
+	.hero {
+		position: relative;
+		height: 550px;
+		overflow: hidden;
+		padding: 0;
+		display: flex;
+		align-items: center;
+	}
+
+	.hero img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.4) 100%);
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 1;
+	}
+
+	.hero-copy {
+		max-width: 672px;
+		color: #fff;
+	}
+
+	.hero h1 {
+		margin: 0 0 24px;
+		font-size: 60px;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: 0;
+	}
+
+	.hero p {
+		margin: 0 0 32px;
+		color: rgba(255, 255, 255, 0.9);
+		font-size: 20px;
+		line-height: 1.625;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 40px;
+		padding: 0 16px;
+		border-radius: 6px;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+	}
+
+	.button.primary {
+		background: #fff;
+		color: var(--foreground);
+	}
+
+	.button.secondary {
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		background: transparent;
+		color: #fff;
+	}
+
+	.install-dialog {
+		position: fixed;
+		inset: 50% auto auto 50%;
+		transform: translate(-50%, -50%);
+		width: min(100% - 32px, 560px);
+		max-height: min(80vh, 680px);
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		color: var(--foreground);
+		background: var(--card);
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+	}
+
+	.install-dialog::backdrop {
+		background: rgba(3, 2, 19, 0.58);
+	}
+
+	.install-dialog-content {
+		padding: 28px;
+	}
+
+	.install-dialog h2 {
+		margin: 0 0 20px;
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.install-dialog p {
+		margin: 0 0 16px;
+		color: var(--muted-foreground);
+		font-size: 15px;
+		line-height: 1.6;
+	}
+
+	.install-dialog .install-dialog-close {
+		display: flex;
+		margin: 8px auto 0;
+		border: 0;
+		background: var(--primary);
+		color: var(--primary-foreground);
+		cursor: pointer;
+	}
+
+	@media (max-width: 560px) {
+		.install-dialog-content {
+			padding: 24px;
+		}
+	}
+
+	.section {
+		padding: 80px 0;
+	}
+
+	.muted,
+	.footer {
+		background: rgba(236, 236, 240, 0.3);
+	}
+
+	.section-heading {
+		margin-bottom: 48px;
+		text-align: center;
+	}
+
+	.section-heading h2,
+	.about-copy h2 {
+		margin: 0 0 16px;
+		font-size: 20px;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0;
+	}
+
+	.section-heading p {
+		max-width: 672px;
+		margin: 0 auto;
+		color: var(--muted-foreground);
+		font-size: 16px;
+		line-height: 1.5;
+	}
+
+	.feature-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 24px;
+	}
+
+	.info-card,
+	.value-card,
+	.legal-card {
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--card);
+	}
+
+	.info-card {
+		padding: 24px;
+		text-align: center;
+	}
+
+	.card-icon,
+	.value-icon {
+		margin: 0 auto 16px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #FFF;
+	}
+
+	.info-card h3,
+	.value-card h3,
+	.footer-col h3 {
+		margin: 0 0 8px;
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	.info-card p,
+	.value-card p,
+	.text-stack p,
+	.footer-brand p,
+	.footer-col a,
+	.footer-col span,
+	.footer-bottom p {
+		margin: 0;
+		color: var(--muted-foreground);
+		font-size: 16px;
+		line-height: 1.625;
+	}
+
+	.about-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 48px;
+		align-items: center;
+	}
+
+	.text-stack {
+		display: grid;
+		gap: 16px;
+	}
+
+	.about-image {
+		width: 100%;
+		aspect-ratio: 600 / 338;
+		object-fit: cover;
+		border-radius: var(--radius);
+	}
+
+	.values-section {
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
+
+	.values-section .section-heading p,
+	.value-card p {
+		color: rgba(255, 255, 255, 0.8);
+	}
+
+	.value-card {
+		padding: 24px;
+		text-align: center;
+		background: rgba(255, 255, 255, 0.1);
+		border-color: rgba(255, 255, 255, 0.2);
+	}
+
+	.legal-section .section-heading {
+		margin-bottom: 32px;
+	}
+
+	.legal-card {
+		padding: 32px;
+	}
+
+	.legal-intro {
+		margin: 0 0 24px;
+		color: var(--muted-foreground);
+		font-size: 16px;
+		line-height: 1.625;
+	}
+
+	.accordion-list {
+		display: grid;
+		gap: 16px;
+	}
+
+	.accordion-item {
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: #fff;
+	}
+
+	.accordion-item summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		width: 100%;
+		min-height: 56px;
+		padding: 16px 24px;
+		cursor: pointer;
+		list-style: none;
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 24px;
+	}
+
+	.accordion-item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.chevron {
+		width: 20px;
+		height: 20px;
+		flex: 0 0 auto;
+		color: var(--muted-foreground);
+		transition: transform 0.2s ease;
+	}
+
+	.accordion-item[open] .chevron {
+		transform: rotate(180deg);
+	}
+
+	.accordion-answer {
+		padding: 0 24px 16px;
+		color: var(--muted-foreground);
+		font-size: 16px;
+		line-height: 1.625;
+	}
+
+	.legal-footer {
+		margin-top: 32px;
+		padding-top: 32px;
+		border-top: 1px solid var(--border);
+	}
+
+	.legal-footer p {
+		margin: 0 0 8px;
+		color: var(--muted-foreground);
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.legal-footer p:last-child {
+		margin-bottom: 0;
+	}
+
+	.notice {
+		display: flex;
+		gap: 12px;
+		margin-bottom: 32px;
+		padding: 16px;
+		border-left: 4px solid var(--primary);
+		border-radius: 4px;
+		background: rgba(3, 2, 19, 0.05);
+	}
+
+	.notice p {
+		margin: 0;
+		color: var(--muted-foreground);
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.notice .notice-title {
+		margin-bottom: 4px;
+		color: var(--foreground);
+		font-weight: 500;
+	}
+
+	.footer {
+		padding: 48px 0;
+		min-height: 470px;
+		border-top: 1px solid var(--border);
+	}
+
+	.footer-grid {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr 1fr;
+		gap: 32px;
+	}
+
+	.footer-brand p {
+		max-width: 416px;
+		margin-top: 16px;
+	}
+
+	.footer-col {
+		display: grid;
+		align-content: start;
+		gap: 8px;
+	}
+
+	.footer-col a:hover {
+		color: var(--foreground);
+	}
+
+	.footer-bottom {
+		margin-top: 32px;
+		padding-top: 32px;
+		border-top: 1px solid var(--border);
+		text-align: center;
+	}
+
+	.footer-bottom p {
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.footer-bottom p + p {
+		margin-top: 8px;
+	}
+
+	@media (max-width: 900px) {
+		.nav-links {
+			display: none;
+		}
+
+		.hero {
+			height: auto;
+			min-height: 550px;
+			padding: 80px 0;
+		}
+
+		.hero h1 {
+			font-size: 40px;
+			line-height: 1.1;
+		}
+
+		.hero p {
+			font-size: 18px;
+		}
+
+		.feature-grid,
+		.about-grid,
+		.footer-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.container {
+			width: min(100% - 32px, 1280px);
+		}
+
+		.hero {
+			min-height: 550px;
+		}
+
+		.hero h1 {
+			font-size: 36px;
+		}
+
+		.hero-actions {
+			align-items: stretch;
+			flex-direction: column;
+		}
+
+		.button {
+			width: 100%;
+		}
+
+		.section {
+			padding: 64px 0;
+		}
+
+		.legal-card {
+			padding: 24px;
+		}
+
+		.accordion-item summary {
+			padding: 16px;
+		}
+	}
+</style>
